@@ -25,7 +25,7 @@ Then open http://localhost:5500.
 ## Files
 
 ```
-index.html          Works: hero, 6-project grid, statement, footer
+index.html          Works: left column (intro + index) and the work grid
 tactic.html         Case study: TACTIC (Game Design card on the home page)
 archive.html        Archive: sticky left index + Visual Design / Film / Traditional Art
 about.html          About: intro + portraits, experience, awards, photos
@@ -35,30 +35,30 @@ assets/img/           Images (see the warning below)
 .vscode/              Live Server + Figma extension recommendations
 ```
 
-## Home page effects
+## Home page layout (v2)
 
-**Typing tagline.** The line under your name types, pauses, deletes and moves to the next phrase.
-Edit the phrases in `index.html`, in the `data-phrases="…"` attribute, with each one separated by `|`.
-Speeds are at the bottom of the header section in `assets/js/main.js` (`TYPE`, `DELETE`, `HOLD`).
+Left-anchored, two parts:
 
-**Top bar.** Work / Archive / About / Resume sit in the centre of a fixed bar. On the home page the two ends start empty:
-"Charlene Lee" (left) and "• Contact" (right) begin in the hero and move up into the bar as you scroll.
+- **Left column** (`<aside class="side">`, fixed on desktop): c·l·l + nav, the hand-lettered name (each letter hops on
+  hover), the typing tagline, a short bio, the project **index**, and at the bottom the doodle + info rows
+  (Currently / Studying / live local time in Waterloo).
+- **Right side** (`<main class="stage">`): filter tabs (All / Product / Visual / Game) on frosted glass, then the work
+  grid in two staggered columns, then a short "Let's work together." footer.
 
-**How they move.** Both scroll like normal content until they're `zone` px (110 on desktop, 70 on phones, set in `measure()`
-in `assets/js/main.js`) from their spot in the bar. From there they keep moving at page speed, then slow evenly to a stop,
-so the hand-off is seamless. While the name lands:
-the **C** becomes the c, the **L** of Lee slides left (`data-to="-90"`) to become the right-hand l,
-the other letters fade, and the middle l and dots fade in on their own. It ends on the exact c·l·l logo (Figma 31:1073).
-Contact's dot fades out as it lands. On Archive and About everything is already in the bar.
+**Adding or reordering projects:** each project appears twice in `index.html`: a row in the index list (`.dir-row`) and a
+card in the grid (`.card`). Keep them in the same order, give both the same id (`data-target` on the row = `id` on the
+card), and set `data-cat` to `product`, `visual` or `game` for the filters. The grid fills left, right, left… in the
+order the cards are written. Each card's image shape is its `--ratio` (e.g. `16/9`). A project without a cover yet uses
+a `type-card` (its name set large) instead of an image.
 
-The header SVG holds both drawings: `.word` (the "Charlene Lee" lettering, Figma 31:1104, one `<g class="ltr">` per letter
-for the hover hop) and `.mark` (the c·l·l logo).
+**Hover the index:** hovering a row spotlights its card (the others dim). On phones the index is hidden, because the grid
+is right below.
 
-**Doodle hover.** The doodle is inline in `index.html` (Figma 29:722). Hovering it draws out the c · l · l on her face in
-dark grey, letter by letter (Figma 43:1623). Each dark letter is revealed by a "pen" stroke inside a `<mask>`, and the
-timing is in each pen's `--d` (delay) and `--t` (duration). Pens follow the stroke direction: the c from its
-top tip around, each dot as a loop, each l down the stem and out along the foot. Only the outline-shaped `.doodle-hit`
-path responds to the mouse, so the empty corners of the doodle's box don't trigger it. On touch screens, a tap toggles it.
+**Typing tagline:** edit the phrases in `data-phrases="…"` (separated by `|`). **Doodle:** hover it to draw out c · l · l
+(Figma 43:1623); on touch screens a tap toggles it.
+
+**Other pages** (Archive, About, case studies) use a slim, left-aligned frosted bar: c·l·l, Work / Archive / About /
+Resume, and "Let's connect →" on the right (its arrow tilts up on hover).
 
 ## Case studies
 

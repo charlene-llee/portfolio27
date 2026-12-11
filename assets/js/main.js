@@ -1,144 +1,101 @@
 // ---------------------------------------------------------------------------
-// Header: "Charlene Lee" → c·l·l (left of the bar), "Let's connect →" → Contact (right)
-//
-// Home page: both start in the hero (over .name-slot / .contact-slot) and scroll
-// like normal content. Once one gets within LANDING_ZONE px of its spot in the bar,
-// it keeps moving at page speed and then decelerates evenly to a stop in the bar,
-// so there's no jump, no speed-up and no hard stop. While the logo lands:
-//   - the C of "Charlene" slides into place as the c
-//   - the L of "Lee" slides left to become the right-hand l
-//   - every other letter fades out
-//   - the middle l and the two dots fade in on their own
-//   - at the very end, C and L hand over to the exact c·l·l logo shapes
-// Other pages: everything is already in the bar.
+// Nav: mark the current page.
 // ---------------------------------------------------------------------------
 (() => {
-  const header = document.querySelector("[data-header]");
-  if (!header) return;
-  const inner = header.querySelector(".header-inner");
-  const logo = header.querySelector("[data-logo]");
-  const contact = header.querySelector("[data-contact]");
-  const cLong = contact.querySelector(".c-long");
-  const cShort = contact.querySelector(".c-short");
-  const svg = logo.querySelector("svg");
-  const nameSlot = document.querySelector("[data-name-slot]");
-  const contactSlot = document.querySelector("[data-contact-slot]");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const keeps = [...svg.querySelectorAll(".word .keep")].map((el) => ({ el, dx: +el.dataset.to }));
-  const fades = [...svg.querySelectorAll(".word .fade")];
-  const markEnd = [...svg.querySelectorAll(".mark .end")];
-  const markMid = [...svg.querySelectorAll(".mark .mid")];
-
-  // invisible boxes so each letter is easy to hover, not just its ink
-  svg.querySelectorAll(".ltr").forEach((g) => {
-    const b = g.getBBox();
-    const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    Object.entries({ x: b.x, y: b.y, width: b.width, height: b.height, class: "hit" })
-      .forEach(([k, v]) => r.setAttribute(k, v));
-    g.prepend(r);
-  });
-
-  // mark the current page in the nav
   const page = document.body.dataset.page;
-  header.querySelectorAll("[data-nav]").forEach((a) => {
+  document.querySelectorAll(".topnav [data-nav]").forEach((a) => {
     if (a.dataset.nav === page) a.setAttribute("aria-current", "page");
   });
+})();
 
-  const BASE_W = 350;
-  const MARK_UNITS = 48, MARK_TOP = 5.6;   // c·l·l height / top inside the lettering's 350×54 box
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const smooth = (t) => t * t * (3 - 2 * t);
-  const range = (t, a, b) => clamp((t - a) / (b - a));
+// ---------------------------------------------------------------------------
+// "Charlene Lee" lettering: add an invisible box behind each letter so the
+// hover hop triggers anywhere on the letter, not just on its ink.
+// ---------------------------------------------------------------------------
+document.querySelectorAll(".lettering .ltr").forEach((g) => {
+  const b = g.getBBox();
+  const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  Object.entries({ x: b.x, y: b.y, width: b.width, height: b.height, class: "hit" })
+    .forEach(([k, v]) => r.setAttribute(k, v));
+  g.prepend(r);
+});
 
-  let G;
-  function measure() {
-    const small = innerWidth <= 700;
-    const zone = small ? 70 : 110;           // LANDING_ZONE: how close to the bar before anything changes
-    const cs = getComputedStyle(inner);
-    const ir = inner.getBoundingClientRect();
-    const left = ir.left + parseFloat(cs.paddingLeft);
-    const right = ir.right - parseFloat(cs.paddingRight);
-    const rowMid = small ? 60 : header.offsetHeight / 2;   // phones: lower row of a two-row bar
+// ---------------------------------------------------------------------------
+// Local time in Waterloo, ON (left column, home page).
+// ---------------------------------------------------------------------------
+(() => {
+  const el = document.querySelector("[data-clock]");
+  if (!el) return;
+  const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", hour: "numeric", minute: "2-digit" });
+  const tick = () => { el.textContent = fmt.format(new Date()).replace(/\s?([ap])\.?m\.?/i, (_, x) => " " + x.toUpperCase() + "M"); };
+  tick();
+  setInterval(tick, 15000);
+})();
 
-    const markPx = small ? 19 : 21;          // c·l·l height in the bar (21px in Figma)
-    const ls = markPx / MARK_UNITS;
-    const cw = contact.offsetWidth, ch = contact.offsetHeight;
+// ---------------------------------------------------------------------------
+// Work grid (home page)
+//  - Lays the cards out in two staggered columns (one on phones), alternating
+//    left/right so the grid keeps the order they're written in index.html.
+//  - Filters: All / Product / Visual / Game.
+//  - Index list: hovering a row spotlights its card (the rest dim).
+// ---------------------------------------------------------------------------
+(() => {
+  const grid = document.querySelector("[data-grid]");
+  if (!grid) return;
+  const cards = [...grid.querySelectorAll(".card")];
+  const rows = [...document.querySelectorAll(".dir-row")];
+  const buttons = [...document.querySelectorAll("[data-filter]")];
+  const count = document.querySelector("[data-count]");
+  const mq = matchMedia("(max-width: 900px)");
+  let filter = "all";
 
-    G = {
-      zone,
-      logoEnd: { x: left, y: rowMid - markPx / 2 - MARK_TOP * ls, s: ls },
-      contactEnd: { x: right - cw, y: rowMid - ch / 2, s: 1 },
-    };
-    if (nameSlot) {
-      const r = nameSlot.getBoundingClientRect();
-      G.logoStart = { docTop: r.top + scrollY, x: r.left, s: r.width / BASE_W };
-    }
-    if (contactSlot) {
-      contactSlot.style.width = cw + "px";
-      contactSlot.style.height = ch + "px";
-      const r = contactSlot.getBoundingClientRect();
-      G.contactStart = { docTop: r.top + scrollY, x: r.left, s: 1 };
-    }
-  }
-
-  // Where an element is for the current scroll. p: 0 = in the hero, 1 = in the bar.
-  // Inside the landing zone the distance left to travel is zone·(1−p)², which starts
-  // at page speed and slows evenly to zero, so it glides in rather than snapping.
-  function place(start, end) {
-    if (!start) return { ...end, p: 1 };
-    const top = start.docTop - scrollY;
-    const z = G.zone;
-    const into = (start.docTop - end.y - z) - scrollY;   // > 0: not in the zone yet
-    if (into > 0) return { x: start.x, y: top, s: start.s, p: 0 };
-    let p = clamp(-into / (2 * z));
-    if (reduce) p = p > 0 ? 1 : 0;
-    const e = smooth(p);
-    return {
-      x: lerp(start.x, end.x, e),
-      y: end.y + z * (1 - p) * (1 - p),
-      s: lerp(start.s, end.s, e),
-      p,
-    };
-  }
-
-  function render() {
-    const L = place(G.logoStart, G.logoEnd);
-    logo.style.transform = `translate(${L.x}px, ${L.y}px) scale(${L.s})`;
-
-    const q = L.p;
-    fades.forEach((el) => {
-      el.style.opacity = 1 - range(q, 0.05, 0.45);
-      el.style.transform = `scale(${1 - 0.4 * range(q, 0.05, 0.45)})`;
+  function layout() {
+    const n = mq.matches ? 1 : 2;
+    const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "col"; return c; });
+    let k = 0;
+    cards.forEach((card) => {
+      const show = filter === "all" || card.dataset.cat === filter;
+      card.hidden = !show;
+      if (!show) return;
+      cols[k++ % n].append(card);   // alternate, so the grid reads in your order: left, right, left…
     });
-    const slide = smooth(range(q, 0.1, 0.75));
-    const handoff = range(q, 0.75, 0.95);
-    keeps.forEach(({ el, dx }) => {
-      el.style.transform = `translateX(${dx * slide}px)`;
-      el.style.opacity = 1 - handoff;
-    });
-    markEnd.forEach((el) => (el.style.opacity = handoff));
-    markMid.forEach((el) => (el.style.opacity = range(q, 0.4, 0.85)));
-    logo.classList.toggle("is-docked", q >= 1);
+    grid.replaceChildren(...cols);
+    grid.style.setProperty("--cols", n);
+    grid.classList.add("is-laid");
+    // restart the fade-in on visible cards
+    cards.forEach((c) => { c.style.animation = "none"; void c.offsetWidth; c.style.animation = ""; });
 
-    const C = place(G.contactStart, G.contactEnd);
-    contact.style.transform = `translate(${C.x}px, ${C.y}px)`;
-    // "Let's connect →" crossfades to "Contact" as it lands
-    cLong.style.opacity = 1 - range(C.p, 0.1, 0.6);
-    cShort.style.opacity = range(C.p, 0.4, 0.9);
+    rows.forEach((r) => r.classList.toggle("is-out", filter !== "all" && r.dataset.cat !== filter));
+    if (count) count.textContent = String(cards.filter((c) => !c.hidden).length).padStart(2, "0");
   }
 
-  let ticking = false;
-  addEventListener("scroll", () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { ticking = false; render(); });
-  }, { passive: true });
-  const refresh = () => { measure(); render(); };
-  addEventListener("resize", refresh);
-  refresh();
-  document.fonts?.ready.then(refresh);   // fonts can shift the hero after first paint
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    filter = b.dataset.filter;
+    buttons.forEach((x) => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", on); });
+    layout();
+  }));
+
+  rows.forEach((row) => {
+    const card = document.getElementById(row.dataset.target);
+    const on = () => {
+      if (!card || card.hidden) return;
+      grid.classList.add("has-focus");
+      card.classList.add("is-focus");
+      row.classList.add("is-focus");
+    };
+    const off = () => {
+      grid.classList.remove("has-focus");
+      card?.classList.remove("is-focus");
+      row.classList.remove("is-focus");
+    };
+    row.addEventListener("mouseenter", on);
+    row.addEventListener("mouseleave", off);
+    row.addEventListener("focus", on);
+    row.addEventListener("blur", off);
+  });
+
+  mq.addEventListener("change", layout);
+  layout();
 })();
 
 // ---------------------------------------------------------------------------
