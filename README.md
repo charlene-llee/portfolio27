@@ -25,8 +25,9 @@ Then open http://localhost:5500.
 ## Files
 
 ```
-index.html          Works: left column (intro + index) and the work grid
-tactic.html         Case study: TACTIC (Game Design card on the home page)
+index.html          Works grid
+rbc.html, cxc.html, tactic.html, melo.html, polar.html, sweet-dreams.html
+                    One page per project (same template)
 archive.html        Archive: sticky left index + Visual Design / Film / Traditional Art
 about.html          About: intro + portraits, experience, awards, photos
 assets/css/style.css  All styles. Design tokens are at the top in :root
@@ -35,42 +36,39 @@ assets/img/           Images (see the warning below)
 .vscode/              Live Server + Figma extension recommendations
 ```
 
-## Home page layout (v2)
+## The template (use this for everything)
 
-Left-anchored, two parts:
+Every page is built from the same shell, taken from the Figma frame **Website NEW → Work (node 84:109)**:
+a sticky 250px left column (doodle, bio, PREV / CURRENT), WORKS / ARCHIVE / ABOUT on top, the page content on the
+right, and a footer with Email · LinkedIn · Resume. 50px margins, white background, Inter 13px, ink `#232323`,
+muted `#9a9995`. The left column and nav are identical on every page; only `<main class="content">` changes.
 
-- **Left column** (`<aside class="side">`, fixed on desktop): c·l·l + nav, the hand-lettered name (each letter hops on
-  hover), the typing tagline, a short bio, the project **index**, and at the bottom the doodle + info rows
-  (Currently / Studying / live local time in Waterloo).
-- **Right side** (`<main class="stage">`): filter tabs (All / Product / Visual / Game) on frosted glass, then the work
-  grid in two staggered columns, then a short "Let's work together." footer.
+**Pages**
+- `index.html`: the works grid (2 columns, 20px gaps, 510 × 323 covers). Each card is `<a class="card" href="melo.html">`
+  with a cover and a caption: description on the left, project name on the right.
+- One page per project: `rbc.html`, `cxc.html`, `tactic.html`, `melo.html`, `polar.html`, `sweet-dreams.html`. Each has
+  ← Works, a kicker, the title, the cover, a meta row (`dl.pp-meta`), sections (`section.pp-sec`: label left, text
+  right), and a **Next project** link. The order loops: RBC → CxC → TACTIC → melo → Polar → sweet dreams → RBC.
+- `archive.html`, `about.html`: their existing content inside the same shell.
 
-**Adding or reordering projects:** each project appears twice in `index.html`: a row in the index list (`.dir-row`) and a
-card in the grid (`.card`). Keep them in the same order, give both the same id (`data-target` on the row = `id` on the
-card), and set `data-cat` to `product`, `visual` or `game` for the filters. The grid fills left, right, left… in the
-order the cards are written. Each card's image shape is its `--ratio` (e.g. `16/9`). A project without a cover yet uses
-a `type-card` (its name set large) instead of an image.
+**To add a project:** copy `melo.html`, change the text and cover, and give the cover a new
+`view-transition-name: cover-yourproject` on both the page and its card in `index.html`. Then add the card to the grid
+and point the previous project's "Next project" at the new page.
 
-**Hover the index:** hovering a row spotlights its card (the others dim). On phones the index is hidden, because the grid
-is right below.
+**Moving between pages** is pure CSS (`@view-transition` near the end of `style.css`). In Chrome, Edge and Safari 18.2+,
+the left column and nav stay perfectly still, the content crossfades with a small lift, and a project's cover grows from
+its card into the top of its page (and shrinks back with the browser's back button). The match comes from the same
+`view-transition-name` on both pages. Other browsers get a soft fade-in.
 
-**Typing tagline:** edit the phrases in `data-phrases="…"` (separated by `|`). **Doodle:** hover it to draw out c · l · l
-(Figma 43:1623); on touch screens a tap toggles it.
+**Hover effects**
+- Doodle: c · l · l hop one after another, the eyes blink, and "charlene / lotus / lee" appears (tap on phones).
+- Cards: the cover zooms slightly, the other cards dim, and an arrow appears after the description.
+- Nav: a hairline slides in under the hovered and current page. Footer links nudge ↗. "Next project": the arrow slides on.
 
-**Other pages** (Archive, About, case studies) use a slim, left-aligned frosted bar: c·l·l, Work / Archive / About /
-Resume, and "Let's connect →" on the right (its arrow tilts up on hover).
+**RBC video:** the RBC cover is a still from the Figma template. Export the "pmx-global-search-loop" video and save it as
+`assets/video/rbc-global-search.mp4`; the RBC page then plays it (muted, looping) with the still as its poster.
 
-## Case studies
-
-`tactic.html` is the template for case studies: the same top bar, footer and left "On this page" index as Archive,
-then sections (`<section id="…" class="project">`) with an `h2`, text in `.prose`, fact grids in `dl.facts`,
-tables in `table.cs-table`, and images in `.gallery`. Copy it to make melo / Polar / sweet dreams pages.
-
-**Placeholders:** every `<span class="todo">[…]</span>` is something still to fill in. It shows as yellow highlighted
-text on the page so you can't miss it; replace the whole span with your text. Grey boxes (`.placeholder`) are images
-still to add: swap each for an `<img>`. Search the file for `todo` and `placeholder` to find them all.
-
-TACTIC images come from the GBDA 302 Figma files: the end screen (`FinalBG`) and the early and restructured level maps.
+**Placeholders:** yellow highlighted `<span class="todo">[…]</span>` text is still to be written. Search for `todo`.
 
 ## Design tokens (also handy for Figma variables)
 
