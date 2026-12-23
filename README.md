@@ -38,37 +38,42 @@ assets/img/           Images (see the warning below)
 
 ## The template (use this for everything)
 
-Every page is built from the same shell, taken from the Figma frame **Website NEW → Work (node 84:109)**:
-a sticky 250px left column (doodle, bio, PREV / CURRENT), WORKS / ARCHIVE / ABOUT on top, the page content on the
-right, and a footer with Email · LinkedIn · Resume. 50px margins, white background, Inter 13px, ink `#232323`,
-muted `#9a9995`. The left column and nav are identical on every page; only `<main class="content">` changes.
+Two kinds of page, both from the Figma page **Website NEW**:
 
-**Pages**
-- `index.html`: the works grid (2 columns, 20px gaps, 510 × 323 covers). Each card is `<a class="card" href="melo.html">`
-  with a cover and a caption: description on the left, project name on the right.
-- One page per project: `rbc.html`, `cxc.html`, `tactic.html`, `melo.html`, `polar.html`, `sweet-dreams.html`. Each has
-  ← Works, a kicker, the title, the cover, a meta row (`dl.pp-meta`), sections (`section.pp-sec`: label left, text
-  right), and a **Next project** link. The order loops: RBC → CxC → TACTIC → melo → Polar → sweet dreams → RBC.
-- `archive.html`, `about.html`: their existing content inside the same shell.
+- **"You" pages** (`index.html`, `about.html`), frame 84:109: the sticky left column holds the doodle, bio and
+  PREV / CURRENT. 50px margins.
+- **"Document" pages** (every project page, `archive.html`), frame 94:15: the left column holds "< Back" and a list of
+  the page's sections. The section you're reading lights up as you scroll. Content sits in a 750px column. 70px margins.
 
-**To add a project:** copy `melo.html`, change the text and cover, and give the cover a new
-`view-transition-name: cover-yourproject` on both the page and its card in `index.html`. Then add the card to the grid
-and point the previous project's "Next project" at the new page.
+WORKS / ARCHIVE / ABOUT sits on top of every page, and a small footer has Email · LinkedIn · Resume. White
+background, Inter 13px / 20.8px, ink `#232323`, muted `#9a9995`.
 
-**Moving between pages** is pure CSS (`@view-transition` near the end of `style.css`). In Chrome, Edge and Safari 18.2+,
-the left column and nav stay perfectly still, the content crossfades with a small lift, and a project's cover grows from
-its card into the top of its page (and shrinks back with the browser's back button). The match comes from the same
-`view-transition-name` on both pages. Other browsers get a soft fade-in.
+**Project page structure** (copy any project page, e.g. `melo.html`):
+1. Cover (750 × 290). It has `view-transition-name: cover-<id>`, matching its card on the home page.
+2. Title (Inter Semi Bold 32px) with Role / Timeline / Tools / Collaborators beside it.
+3. Sections, each `<section class="sec" id="…">` with a grey `<h2>` label and text: Overview, Research, The Problem,
+   Design Decisions, Final Delivery, Considerations, Takeaways. Add matching `<a href="#id">` links to the left column's
+   list.
+4. Image layouts, as in the Figma: `.row.r2` (two 365px), `.row.r3` (three 237px), `.row.r1` (full 750px), and `.split`
+   (text and image side by side). Grey `.ph` boxes mark where an image goes; replace each with
+   `<figure class="shot"><img src="…" alt="…"></figure>`.
+5. **Next project**, looping RBC → CxC → TACTIC → melo → Polar → sweet dreams → RBC.
 
-**Hover effects**
-- Doodle: c · l · l hop one after another, the eyes blink, and "charlene / lotus / lee" appears (tap on phones).
-- Cards: the cover zooms slightly, the other cards dim, and an arrow appears after the description.
-- Nav: a hairline slides in under the hovered and current page. Footer links nudge ↗. "Next project": the arrow slides on.
+**To add a project:** copy `melo.html`, change the text, cover and `cover-<id>` name, add its card to the grid in
+`index.html` (with the same `cover-<id>`), and point the previous project's "Next project" at it.
 
-**RBC video:** the RBC cover is a still from the Figma template. Export the "pmx-global-search-loop" video and save it as
-`assets/video/rbc-global-search.mp4`; the RBC page then plays it (muted, looping) with the still as its poster.
+**Moving between pages** is pure CSS (`@view-transition` near the end of `style.css`). In Chrome, Edge and Safari 18.2+
+the nav holds still, the left column eases between "you" and the section list, the content crossfades with a small
+lift, and a project's cover grows from its card into the top of its page. Other browsers get a soft fade-in.
 
-**Placeholders:** yellow highlighted `<span class="todo">[…]</span>` text is still to be written. Search for `todo`.
+**Hover effects:** doodle (c · l · l hop, the eyes blink, "charlene / lotus / lee" appears; tap on phones), cards (cover
+zooms, the others dim, an arrow appears), nav hairline, section list, images zoom slightly, footer and "Next project"
+arrows.
+
+**RBC video:** save the "pmx-global-search-loop" video as `assets/video/rbc-global-search.mp4` and the RBC page plays it.
+
+**Placeholders:** yellow `<span class="todo">[…]</span>` text and grey `.ph` boxes are still to fill. Search for `todo`
+and `class="ph`.
 
 ## Design tokens (also handy for Figma variables)
 
