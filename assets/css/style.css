@@ -431,12 +431,12 @@ figcaption { margin-top: 8px; font-size: var(--fs-xs); color: var(--muted); }
    Row 1: brand (doodle, or the small c·l·l mark) + nav. Row 2: left column + content.
    ========================================================================== */
 
-@font-face {                               /* Charlene's handwriting: a c e h l n o r s t u C L · */
+@font-face {                               /* Charlene's handwriting: A–Z, a–z, 0–9 and punctuation (97 glyphs) */
   font-family: "Charlene Hand";
   src: url("../fonts/charlene-hand.woff2") format("woff2");
   font-display: swap;
 }
-:root { --hand: "Charlene Hand", "Gochi Hand", cursive; }   /* letters not drawn yet use Gochi Hand */
+:root { --hand: "Charlene Hand", cursive; }
 
 body { background: var(--bg); font-size: 0.8125rem; line-height: 1.6; color: var(--ink); }
 
@@ -599,7 +599,7 @@ body { background: var(--bg); font-size: 0.8125rem; line-height: 1.6; color: var
 .blurb .gw { white-space: nowrap; }
 .blurb .gc { display: inline-block; text-align: center; cursor: default; }
 .blurb .gc.is-glitch { color: var(--muted); font-family: var(--font-mono, monospace); font-size: 0.8em; }
-.blurb .gc.is-hand { font-family: var(--hand); font-size: 1.12em; line-height: 0; color: var(--ink); }
+.blurb .gc.is-hand { font-family: var(--hand); font-size: 1.08em; line-height: 0; color: var(--ink); }
 
 /* ---------- project pages (Figma 151:200) ---------- */
 .pp { padding-bottom: 40px; }

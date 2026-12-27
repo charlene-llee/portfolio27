@@ -77,10 +77,9 @@ and `class="ph`.
 
 ## Handwriting font + glitch headline
 
-`assets/fonts/charlene-hand.woff2` ("Charlene Hand") is built from Charlene's own lettering in Figma: **a c e h l n o r
-s t u**, capital **C** and **L**, and **·**. Letters not drawn yet fall back to *Gochi Hand* (Google Fonts), so any
-text still renders. To add letters: draw them in Figma in the same pen as "charlene · lotus · lee", and they can be
-added to the font the same way.
+`assets/fonts/charlene-hand.woff2` ("Charlene Hand") is Charlene's own handwriting: all 26 lowercase and uppercase
+letters, 0–9 and punctuation (97 glyphs), traced from her two alphabet sheets. `charlene-hand.otf` is the same font
+for installing on a computer: double-click it to install, then it shows up as "Charlene Hand" in Figma, Docs, etc.
 
 **Glitch headline** (home page, `h1[data-glitch]`): hovering a letter makes it and its two neighbours on each side
 flicker through symbols, land in the handwriting for 2–3 seconds, then glitch back to Inter. Each letter's width is
