@@ -8,18 +8,18 @@
   <link rel="icon" href="assets/img/doodle.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@400&family=Instrument+Serif&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612230615">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400&family=Gochi+Hand&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-page="works">
-<div class="shell">
+<div class="shell is-home">
 
-  <!-- LEFT (Works, About): you -->
-  <aside class="side">
+  <!-- brand: the doodle (home, About). On Works/Archive pages it becomes the small c·l·l mark -->
+  <div class="brand">
     <a class="me" href="index.html" aria-label="Charlene Lee — home">
       <span class="doodle-box">
-          <svg class="dd" viewBox="0 0 155 177" width="155" height="177" aria-hidden="true">
+          <svg class="dd brand-art" viewBox="0 0 155 177" width="155" height="177" aria-hidden="true">
             <path d="M148.712 173.925C143.456 171.905 152.571 165.608 148.084 150.481C140.828 126.033 152.943 120.727 146.853 101.777C145.242 96.7667 143.272 92.177 141.29 87.2708C131.871 63.9766 138.332 52.694 124.453 29.6164C117.372 17.8423 104.026 6.55967 89.5948 5.72253C80.078 5.1686 78.5482 8.7379 76.232 9.37096C75.3773 9.60419 73.8304 8.5838 73.715 7.82163C72.8945 2.49058 86.0351 -2.91543 98.7098 1.81587C107.154 4.96869 114.513 9.16271 120.675 15.5974C132.79 28.2503 138.999 44.5142 140.772 61.6818C143.7 90.0571 158.417 98.5576 153.161 122.585C150.503 134.742 150.764 137.932 153.849 150.144C155.798 157.857 155.46 165.308 152.11 172.638C151.61 173.729 149.64 174.283 148.717 173.929L148.712 173.925Z"/>
             <path d="M104.766 164.518C105.34 166.211 104.766 168.115 103.163 168.617C102.156 168.933 100.765 168.098 99.6769 166.933L95.8674 155.27C93.4524 147.546 92.3555 139.762 92.7254 131.763C83.4779 136.305 74.0264 138.247 64.2347 136.854C63.7288 146.828 61.0034 155.641 57.8955 164.696C57.0196 165.578 55.8334 166.291 54.881 166.19C51.2415 165.797 53.9499 159.288 54.5791 157.435C56.9601 150.433 58.716 143.54 59.1922 135.798C45.0256 130.932 34.1752 119.586 28.1506 106.028C27.7381 105.099 28.8478 103.136 29.6854 102.951C30.8121 102.701 32.0239 103.385 32.5681 104.525C34.4176 108.387 36.6752 111.498 39.239 114.989C45.5698 123.6 54.7875 130.075 65.5995 131.704C80.608 133.967 95.9482 125.655 106.356 115.795L113.937 108.611C114.596 107.986 116.786 108.003 117.526 108.573C118.342 109.202 118.291 111.211 117.449 112.127L113.002 116.985C108.801 121.574 103.448 124.777 98.4439 128.64C95.9397 140.492 100.808 152.847 104.753 164.518H104.766Z"/>
             <path d="M47.5086 12.5701C30.4082 23.1353 19.728 41.5769 17.5341 61.3693C17.3853 62.72 15.5613 64.1594 14.5281 64.0665C13.2526 63.9568 11.8241 62.433 11.9686 60.9387C14.0817 38.9979 26.148 18.8383 45.3317 7.65264C60.6208 -1.26214 71.739 5.25933 69.7407 9.26085C67.8105 13.1231 65.0001 7.17567 58.2144 8.41665C54.4474 9.10467 50.8079 10.5314 47.5043 12.5701H47.5086Z"/>
@@ -33,25 +33,40 @@
             <path class="eye" d="M42.8997 80.6551C44.3708 80.3216 45.9567 81.0392 46.586 82.3941C47.1557 83.6267 46.3776 85.4037 45.0256 85.9947C43.6736 86.5856 41.8241 85.7878 41.3054 84.7621C40.5486 83.2721 41.0715 81.0687 42.904 80.6551H42.8997Z"/>
             <path class="eye" d="M81.9728 81.2841C83.2526 80.5665 85.1233 81.0097 85.7951 82.141C86.4669 83.2722 86.1905 85.1548 84.8853 86.0918C83.8053 86.8685 81.9346 86.5055 81.0587 85.2476C80.3147 84.1755 80.591 82.0608 81.9728 81.2841Z"/>
           </svg>
-        <!-- hover: c · l · l hop one by one, the eyes blink, and each letter says what it stands for -->
-        <span class="cll-words" aria-hidden="true"><span>charlene</span><span>lotus</span><span>lee</span></span>
       </span>
+      <!-- hover: the c · l · l hop and the eyes blink; then each letter unrolls into its word -->
+      <span class="cll" aria-hidden="true"><span class="w"><b>c</b><i>harlene</i></span><span class="w"><b>l</b><i>otus</i></span><span class="w"><b>l</b><i>ee</i></span></span>
     </a>
-    <p class="bio">Product designer who thinks in systems and brings clarity to complex products. Fuelled by the sun, curiosity, and iced tea.</p>
+  </div>
+
+  <div class="topcell">
+  <nav class="topnav" aria-label="Main">
+    <a href="index.html" data-nav="works">Works</a>
+    <a href="archive.html" data-nav="archive">Archive</a>
+    <a href="about.html" data-nav="about">About</a>
+  </nav>
+    <!-- hover a letter: it glitches through symbols, lands in Charlene's handwriting for a moment, then glitches back -->
+    <h1 class="blurb" data-glitch>Product designer who thinks in systems and brings clarity to complex products. Fuelled by the sun, curiosity, and iced tea.</h1>
+  </div>
+
+  <!-- LEFT (home, About): bio, links, prev/current -->
+  <aside class="side">
+    <!-- TODO: edit this to sound like you -->
+    <p class="bio">Simple by design, intentional by nature. I strip things back to what matters, then sweat the small details, so complex products feel calm, clear and human.</p>
+    <div class="links-ico">
+        <!-- TODO: your LinkedIn URL, email, and assets/resume.pdf -->
+        <a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="bg" d="M7.284 3.25181C7.45316 3.24331 7.62243 3.23686 7.79176 3.23249C8.59637 3.21222 9.45506 3.22801 10.2655 3.22827L14.8503 3.22853L17.4609 3.22761C18.1798 3.22766 19.2281 3.2158 19.917 3.35561C20.6348 3.50219 21.2972 3.84707 21.8289 4.35109C22.9863 5.46362 23.0505 6.74857 23.0623 8.25774C23.0682 9.00633 23.0609 9.75731 23.0606 10.5059L23.0604 15.1249L23.063 17.3436C23.0649 18.0337 23.0656 19.2455 22.922 19.9154C22.7699 20.6257 22.4237 21.2799 21.9219 21.8048C21.0717 22.6771 20.0561 22.9868 18.8617 23.004C18.8277 23.0064 18.7937 23.0085 18.7597 23.0104C18.0735 23.0473 17.1669 23.0229 16.4654 23.0229L12.2793 23.0222L9.17016 23.0243C8.36699 23.0247 7.14891 23.0396 6.38637 22.8906C5.71956 22.7646 5.10022 22.4577 4.59606 22.0034C3.37111 20.9007 3.25525 19.6518 3.23291 18.1028C3.22169 17.3237 3.22545 16.5431 3.22548 15.7642L3.22595 11.6475C3.22616 10.5354 3.21352 9.41843 3.23334 8.3092C3.25777 6.94034 3.26135 5.65167 4.24513 4.58607C5.12573 3.63226 6.01529 3.31805 7.284 3.25181Z"/><path class="fg" d="M15.6132 11.0366C15.7569 11.0299 15.9007 11.0251 16.0445 11.0222C17.5606 11.005 18.7192 11.9336 19.0335 13.4344C19.1675 14.0741 19.104 14.9734 19.1032 15.6419L19.1046 19.0814L17.5671 19.0797C17.3477 19.0796 16.8861 19.069 16.6855 19.1005C16.7352 17.9127 16.6724 16.69 16.6965 15.4981C16.7087 14.898 16.7599 14.158 16.3347 13.6897C16.0943 13.4197 15.7554 13.2579 15.3944 13.2408C14.8539 13.2155 14.4703 13.2904 14.072 13.6542C13.4443 14.3726 13.5901 15.1984 13.5911 16.0891L13.5913 19.0891C13.172 19.0668 12.6703 19.0861 12.2438 19.0801C11.983 19.0764 11.4383 19.0667 11.1965 19.0955L11.1954 11.1695L13.459 11.1674L13.4511 12.2708C14.1446 11.5534 14.6083 11.2113 15.6132 11.0366Z"/><path class="fg" d="M7.3792 11.1689L9.83077 11.1691C9.81245 12.2125 9.82646 13.2935 9.82639 14.3392L9.82896 19.1009C9.66459 19.0697 9.14614 19.0802 8.95654 19.0804L7.37915 19.0801L7.3792 11.1689Z"/><path class="fg" d="M8.37494 7.18595C8.8744 7.10096 9.38089 7.29152 9.70045 7.68466C10.02 8.07777 10.1031 8.61253 9.91782 9.08407C9.7326 9.55561 9.30776 9.89084 8.80607 9.96134C8.04578 10.0682 7.3406 9.54476 7.22277 8.7861C7.10492 8.02747 7.61809 7.31478 8.37494 7.18595Z"/></svg></a>
+        <a href="mailto:you@example.com" aria-label="Email"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="bg" d="M4.35385 21.7697C3.75518 21.7697 3.24269 21.5566 2.81636 21.1303C2.39004 20.7039 2.17688 20.1914 2.17688 19.5928V6.53097C2.17688 5.9323 2.39004 5.41981 2.81636 4.99349C3.24269 4.56717 3.75518 4.354 4.35385 4.354H21.7696C22.3682 4.354 22.8807 4.56717 23.3071 4.99349C23.7334 5.41981 23.9465 5.9323 23.9465 6.53097V19.5928C23.9465 20.1914 23.7334 20.7039 23.3071 21.1303C22.8807 21.5566 22.3682 21.7697 21.7696 21.7697H4.35385ZM13.0617 14.1504L4.35385 8.70794V19.5928H21.7696V8.70794L13.0617 14.1504ZM13.0617 11.9734L21.7696 6.53097H4.35385L13.0617 11.9734ZM4.35385 8.70794V6.53097V19.5928V8.70794Z"/></svg></a>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener" aria-label="Resume"><svg viewBox="0 0 26 26" aria-hidden="true"><path class="bg" d="M8.92181 18.5637H16.7654V16.6028H8.92181V18.5637ZM8.92181 14.6419H16.7654V12.681H8.92181V14.6419ZM6.96091 22.4855C6.42166 22.4855 5.96003 22.2935 5.57602 21.9095C5.19201 21.5255 5 21.0639 5 20.5246V4.83737C5 4.29812 5.19201 3.83649 5.57602 3.45248C5.96003 3.06847 6.42166 2.87646 6.96091 2.87646H14.8045L20.6873 8.75919V20.5246C20.6873 21.0639 20.4953 21.5255 20.1112 21.9095C19.7272 22.2935 19.2656 22.4855 18.7263 22.4855H6.96091ZM13.8241 9.73964V4.83737H6.96091V20.5246H18.7263V9.73964H13.8241Z"/></svg></a>
+      </div>
     <dl class="roles">
       <div><dt>Prev</dt><dd>Product Design<br>@ Royal Bank of Canada</dd></div>
       <div><dt>Current</dt><dd>Studying Design &amp; Business<br>@ UWaterloo</dd></div>
     </dl>
   </aside>
 
-  <nav class="topnav" aria-label="Main">
-    <a href="index.html" data-nav="works">Works</a>
-    <a href="archive.html" data-nav="archive">Archive</a>
-    <a href="about.html" data-nav="about">About</a>
-  </nav>
-
   <main class="content" id="content">
-    <h1 class="visually-hidden">Charlene Lee — product designer</h1>
+
     <div class="grid">
       <a class="card" href="rbc.html">
         <div class="card-media" style="view-transition-name: cover-rbc"><img src="assets/img/rbc-search.png" alt="A blue screen with a single search field reading 'Search across all'." style="object-position:center" loading="lazy"></div>
@@ -81,14 +96,10 @@
   </main>
 
   <footer class="foot" id="contact">
-    <!-- TODO: your email + LinkedIn URL, and drop your resume at assets/resume.pdf -->
-    <a href="mailto:you@example.com">Email <span aria-hidden="true">↗</span></a>
-    <a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-    <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
     <span class="copy">© 2026 Charlene Lee</span>
   </footer>
 
 </div>
-<script src="assets/js/main.js?v=202612230615" defer></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

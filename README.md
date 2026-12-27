@@ -75,6 +75,21 @@ arrows.
 **Placeholders:** yellow `<span class="todo">[…]</span>` text and grey `.ph` boxes are still to fill. Search for `todo`
 and `class="ph`.
 
+## Handwriting font + glitch headline
+
+`assets/fonts/charlene-hand.woff2` ("Charlene Hand") is built from Charlene's own lettering in Figma: **a c e h l n o r
+s t u**, capital **C** and **L**, and **·**. Letters not drawn yet fall back to *Gochi Hand* (Google Fonts), so any
+text still renders. To add letters: draw them in Figma in the same pen as "charlene · lotus · lee", and they can be
+added to the font the same way.
+
+**Glitch headline** (home page, `h1[data-glitch]`): hovering a letter makes it and its two neighbours on each side
+flicker through symbols, land in the handwriting for 2–3 seconds, then glitch back to Inter. Each letter's width is
+locked so the sentence never jumps; screen readers read the plain sentence. Timing is in `assets/js/main.js`
+(`scramble(c, 7)`, the `2200 + …` hold).
+
+**Doodle → mark:** on home and About the brand is the doodle; on project pages and Archive it's the small c·l·l mark.
+Both carry `view-transition-name: brand`, so navigating morphs one into the other.
+
 ## Design tokens (also handy for Figma variables)
 
 | Token | Value | Use |

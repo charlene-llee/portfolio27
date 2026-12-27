@@ -9,6 +9,82 @@
   });
 })();
 
+// Headline: hover a letter and it (plus its neighbours) glitches through symbols,
+// lands in Charlene's handwriting for a few seconds, then glitches back.
+(() => {
+  const el = document.querySelector("[data-glitch]");
+  if (!el) return;
+  const text = el.textContent.trim().replace(/\s+/g, " ");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SYMBOLS = "!<>-_/[]{}=+*^?#%&@$~§¤";
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // screen readers get the plain sentence; the animated letters are hidden from them
+  el.textContent = "";
+  const sr = document.createElement("span");
+  sr.className = "visually-hidden";
+  sr.textContent = text;
+  const vis = document.createElement("span");
+  vis.setAttribute("aria-hidden", "true");
+  el.append(sr, vis);
+
+  const chars = [];
+  text.split(" ").forEach((word, wi) => {
+    if (wi) vis.append(" ");
+    const w = document.createElement("span");
+    w.className = "gw";
+    for (const ch of word) {
+      const c = document.createElement("span");
+      c.className = "gc";
+      c.textContent = c.dataset.ch = ch;
+      w.append(c);
+      chars.push(c);
+    }
+    vis.append(w);
+  });
+
+  // lock each letter's width, so switching fonts never makes the sentence jump
+  const lock = () => chars.forEach((c) => {
+    if (c.classList.contains("is-hand") || c.classList.contains("is-glitch")) return;
+    c.style.width = "";
+    c.style.width = c.getBoundingClientRect().width + "px";
+  });
+  lock();
+  document.fonts?.ready.then(lock);
+  addEventListener("resize", lock);
+
+  const busy = new Set();
+  async function scramble(c, frames) {
+    if (reduce) return;
+    c.classList.add("is-glitch");
+    for (let i = 0; i < frames; i++) {
+      c.textContent = SYMBOLS[(Math.random() * SYMBOLS.length) | 0];
+      await wait(45);
+    }
+    c.classList.remove("is-glitch");
+  }
+  async function play(c, delay) {
+    if (busy.has(c)) return;
+    busy.add(c);
+    await wait(delay);
+    await scramble(c, 7);
+    c.textContent = c.dataset.ch;
+    c.classList.add("is-hand");
+    await wait(2200 + Math.random() * 800);
+    await scramble(c, 5);
+    c.classList.remove("is-hand");
+    c.textContent = c.dataset.ch;
+    busy.delete(c);
+  }
+  // the hovered letter goes first, then its neighbours ripple out
+  vis.addEventListener("pointerover", (e) => {
+    const c = e.target.closest(".gc");
+    if (!c) return;
+    const i = chars.indexOf(c);
+    for (let d = -2; d <= 2; d++) if (chars[i + d]) play(chars[i + d], Math.abs(d) * 70);
+  });
+})();
+
 // Touch screens have no hover: a first tap on the doodle plays its c · l · l
 // animation, a second tap follows the link home.
 (() => {
